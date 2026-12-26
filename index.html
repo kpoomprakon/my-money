@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-title" content="รายรับรายจ่าย">
+<meta name="theme-color" content="#0b0a10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg">
+<title>รายรับรายจ่าย</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0a10;--card:#16131e;--card2:#1f1b2a;--text:#f5f3fa;--muted:#9b94ad;--line:#2a2537;--chip:#221d2f;--accent:#8b5cf6;--accent-ink:#c4b5fd;--accent-soft:rgba(139,92,246,.14);--grad:linear-gradient(135deg,#7c3aed 0%,#a855f7 55%,#c026d3 100%);--glow:0 8px 28px rgba(147,51,234,.45);--danger:#fb7185;--warn:#fbbf24;--income:#34d399;--expense:#f472b6;--chart-inc:#10b981;--chart-exp:#8b5cf6;--shadow:0 0 0 1px rgba(255,255,255,.04)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Sukhumvit Set","Noto Sans Thai",system-ui,sans-serif;background:var(--bg);background-image:radial-gradient(120% 60% at 100% 0%,rgba(124,58,237,.16),transparent 60%);background-attachment:fixed;color:var(--text);-webkit-tap-highlight-color:transparent;padding-bottom:calc(88px + env(safe-area-inset-bottom));font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.15em}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,transparent);padding:calc(env(safe-area-inset-top) + 12px) 18px 10px;display:flex;align-items:center;gap:8px;max-width:560px;margin:0 auto}
+header h1{font-size:28px;font-weight:750;letter-spacing:-.02em;margin:0;flex:1}
+header .iconbtn{width:42px;height:42px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;padding:0}
+header .iconbtn.txt{width:auto;padding:0 14px;font-size:15px;color:var(--accent-ink);font-weight:600}
+main{max-width:560px;margin:0 auto;padding:0 14px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0}
+.card h2{font-size:16px;font-weight:700;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;letter-spacing:-.01em}
+.card h2 .ttl{display:flex;align-items:center;gap:8px}
+.card h2 .ttl svg{color:var(--accent-ink);font-size:18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .main{flex:1;min-width:0}
+.row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+.tap{cursor:pointer}
+.tap:active{opacity:.6}
+.muted{color:var(--muted);font-size:13px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{color:var(--income)}.exp{color:var(--expense)}
+.ico{width:42px;height:42px;border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;border:1px solid rgba(167,139,250,.14)}
+.ico.sm{width:34px;height:34px;border-radius:11px;font-size:17px}
+.ico.in{background:rgba(52,211,153,.12);color:#6ee7b7;border-color:rgba(52,211,153,.16)}
+/* hero */
+.hero{background:radial-gradient(90% 120% at 100% 0%,rgba(192,38,211,.45),transparent 55%),radial-gradient(80% 100% at 0% 100%,rgba(124,58,237,.5),transparent 60%),#1a1326;border:1px solid rgba(167,139,250,.25);color:#fff;border-radius:26px;padding:14px 18px 18px;margin:4px 0 12px;position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(124,58,237,.25)}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:210px;height:210px;border-radius:50%;border:2px solid rgba(216,180,254,.55);box-shadow:0 0 30px rgba(192,132,252,.6),inset 0 0 30px rgba(192,132,252,.35)}
+.hero .monthnav{justify-content:space-between;margin:0 -6px;position:relative;z-index:1}
+.hero .iconbtn{color:#fff}
+.hero .monthnav b{font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);padding:5px 14px;border-radius:999px;font-size:14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hl{font-size:13px;color:#d8cff0;margin-top:12px;position:relative;z-index:1}
+.hv{font-size:38px;font-weight:750;letter-spacing:-.03em;line-height:1.15;position:relative;z-index:1}
+.hv small{font-size:15px;font-weight:500;opacity:.7}
+.hchips{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+.hchip{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:9px 12px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hchip span{display:flex;align-items:center;gap:5px;font-size:12px;color:#cfc6e6}
+.hchip b{font-size:17px;font-weight:650}
+.hnote{margin-top:10px;font-size:13px;background:rgba(0,0,0,.28);border-radius:12px;padding:8px 12px;position:relative;z-index:1;display:flex;gap:8px;align-items:center;color:#e9e3f7}
+.note{background:var(--accent-soft);border:1px solid rgba(167,139,250,.2);color:var(--text);border-radius:16px;padding:11px 14px;margin:12px 0;font-size:14px;display:flex;gap:10px;align-items:center}
+.note svg{color:var(--accent-ink);font-size:18px}
+/* bars */
+.bud{display:flex;gap:12px;align-items:center;padding:9px 0}
+.bud .main{flex:1;min-width:0}
+.bud .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.bud .top span:first-child{font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;display:flex;margin-top:7px;gap:2px}
+.bar i{display:block;height:100%;border-radius:4px}
+.bar .paid{background:var(--grad)}
+.bar .pend{background:repeating-linear-gradient(135deg,var(--warn) 0 3px,transparent 3px 6px)}
+.bar.near .paid{background:var(--warn)}.bar.over .paid{background:var(--danger)}
+.bar.goal i{background:var(--grad)}.bar.goal.done i{background:var(--income)}
+.sbar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden;margin-top:7px}
+.sbar i{display:block;height:100%;background:var(--grad);border-radius:5px;min-width:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;display:inline-flex;gap:5px;align-items:center}
+.chip svg{color:var(--accent-ink)}
+/* nav */
+nav#tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(18,15,26,.82);-webkit-backdrop-filter:saturate(160%) blur(22px);backdrop-filter:saturate(160%) blur(22px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav button{background:none;border:0;color:#7d7690;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 6px;font-family:inherit;min-width:60px;cursor:pointer}
+nav button .ic{font-size:23px;line-height:0;height:24px;display:flex;align-items:center}
+nav button.on{color:var(--accent-ink);font-weight:650}
+nav button.on .ic{filter:drop-shadow(0 0 8px rgba(167,139,250,.8))}
+nav button.add .ic{background:var(--grad);color:#fff;border-radius:18px;width:54px;height:54px;justify-content:center;font-size:26px;margin-top:-24px;box-shadow:var(--glow)}
+nav button.add .ic svg{stroke-width:2.4}
+/* controls */
+.btn{border:0;border-radius:16px;padding:14px 16px;font-size:15px;background:var(--grad);color:#fff;font-weight:650;font-family:inherit;cursor:pointer;box-shadow:0 6px 20px rgba(147,51,234,.35);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:var(--card2);color:var(--text);box-shadow:none;border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--danger);box-shadow:none}
+.btn.sm{padding:7px 13px;font-size:13px;border-radius:999px;box-shadow:none}
+.btn.block{width:100%;margin-top:10px}
+.btn.link{background:transparent;color:var(--accent-ink);padding:8px 0 0;font-weight:600;box-shadow:none}
+.btns{display:flex;gap:8px;margin-top:18px}.btns .btn{flex:1}
+.iconbtn{background:none;border:0;font-size:22px;color:var(--text);padding:4px 8px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(4,3,8,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet.hidden{display:none}
+.sheet .panel{background:#120f19;border:1px solid var(--line);border-bottom:0;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:8px 18px calc(22px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;animation:up .22s cubic-bezier(.2,.8,.2,1)}
+.sheet .panel:before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:#3a3448;margin:0 auto 10px}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}}
+.panel h3{margin:0 0 10px;font-size:20px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.panel h3 .iconbtn{width:34px;height:34px;border-radius:50%;background:var(--card2);justify-content:center;font-size:16px;padding:0}
+label.f{display:block;margin:14px 0 6px;font-size:13px;color:var(--muted);font-weight:500}
+input,select,textarea{width:100%;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font-family:inherit;-webkit-appearance:none;appearance:none;outline:none}
+input::placeholder{color:#5f5872}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+input.big{font-size:34px;font-weight:700;padding:10px 14px;letter-spacing:-.02em}
+input[type=checkbox]{width:22px;height:22px;-webkit-appearance:auto;appearance:auto;margin:0;flex:none;accent-color:var(--accent)}
+input[type=date],input[type=month]{color-scheme:dark}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 2px;border-radius:10px;font-size:13px;color:var(--muted);font-family:inherit;cursor:pointer;font-weight:550}
+.seg button.on{background:var(--grad);color:#fff;font-weight:650;box-shadow:0 4px 14px rgba(147,51,234,.4)}
+.seg.mini{display:inline-flex;padding:3px;border-radius:999px}.seg.mini button{padding:4px 11px;font-size:12px;flex:none;border-radius:999px}
+.pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap;font-weight:550}
+.pill.ok{background:rgba(52,211,153,.14);color:#6ee7b7}.pill.warn{background:rgba(251,191,36,.14);color:#fcd34d}.pill.bad{background:rgba(251,113,133,.15);color:#fda4af}
+.monthnav{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0}
+.monthnav b{min-width:110px;text-align:center}
+.empty{text-align:center;color:var(--muted);padding:18px 8px;font-size:14px}
+.datehd{font-size:13px;color:var(--muted);margin:16px 6px 6px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{color:var(--muted);font-weight:500;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td .i{color:var(--accent-ink);margin-right:4px}
+tfoot td{font-weight:700;border-bottom:0}
+.chart{display:flex;align-items:flex-end;gap:8px;height:140px;padding-top:8px;border-bottom:1px solid var(--line)}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.chart .bars{display:flex;gap:2px;align-items:flex-end;flex:1;width:100%;justify-content:center}
+.chart .bars i{width:42%;max-width:16px;border-radius:4px 4px 0 0;display:block;min-height:2px}
+.chart .lb{font-size:11px;color:var(--muted);text-align:center;flex:1}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chk{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk .main{flex:1;min-width:0}
+.hint{font-size:13px;color:var(--muted);margin-top:8px;display:flex;gap:6px;align-items:flex-start}
+.hint svg{margin-top:2px;color:var(--accent-ink)}
+.warnbox{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);color:#fcd34d;border-radius:12px;padding:9px 12px;font-size:13px;margin-top:10px}
+.sumline{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a2338;border:1px solid rgba(167,139,250,.3);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:40;max-width:90vw;text-align:center;box-shadow:var(--glow)}
+details summary{cursor:pointer;color:var(--muted);font-size:13px;padding:10px 0}
+.inline{display:flex;gap:8px;align-items:center}
+.inline input{max-width:116px;text-align:right;padding:8px 10px;font-size:15px;border-radius:11px;background:var(--card2)}
+.share{display:flex;gap:12px;align-items:center;padding:8px 0}
+.share .main{flex:1;min-width:0}
+.share .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.share .top span:first-child{font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.share .pct{font-weight:700}
+.delta{font-size:12px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:4px}
+.up{color:var(--expense)}.down{color:var(--income)}
+.picker{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:4px}
+.picker button{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:21px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.picker button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(147,51,234,.45)}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="view"></main>
+<nav id="tabs"></nav>
+<div id="sheet" class="sheet hidden"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script>
+'use strict';
+/* ===================== utils ===================== */
+const $=s=>document.querySelector(s);
+const KEY='rrj-data-v1';
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const ym=d=>String(d).slice(0,7);
+const addMonths=(m,k)=>{let[y,mo]=m.split('-').map(Number);mo+=k;while(mo>12){mo-=12;y++}while(mo<1){mo+=12;y--}return `${y}-${pad(mo)}`};
+const daysIn=m=>{const[y,mo]=m.split('-').map(Number);return new Date(y,mo,0).getDate()};
+const dayOf=(m,d)=>`${m}-${pad(Math.min(Math.max(1,+d||1),daysIn(m)))}`;
+const r2=x=>Math.round((+x+Number.EPSILON)*100)/100;
+const num=v=>{const x=parseFloat(String(v??'').replace(/,/g,''));return isFinite(x)?x:0};
+const fmt=x=>(r2(x)<0?'-':'')+Math.abs(r2(x)).toLocaleString('th-TH',{minimumFractionDigits:0,maximumFractionDigits:2});
+const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const mLabel=m=>{const[y,mo]=m.split('-').map(Number);return `${TM[mo-1]} ${y+543}`};
+const mShort=m=>{const[y,mo]=m.split('-').map(Number);return `${TM[mo-1]}${String(y+543).slice(-2)}`};
+const dLabel=d=>{const[y,mo,da]=d.split('-').map(Number);return `${da} ${TM[mo-1]} ${String(y+543).slice(-2)}`};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const add=(o,k,v)=>{o[k]=r2((o[k]||0)+v)};
+const sum=(arr,f=x=>x)=>r2(arr.reduce((s,x)=>s+f(x),0));
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+
+/* ===================== icons (flat line, 24px grid) ===================== */
+const O=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const IC={
+  home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  list:'M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01',
+  plus:'M12 5v14M5 12h14',
+  calendar:'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2',
+  chart:'M4 20V12M10 20V5M16 20v-9M22 20H2',
+  settings:'M4 7h9M17 7h3M4 17h3M11 17h9'+O(15,7,2)+O(9,17,2),
+  left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',close:'M6 6l12 12M18 6 6 18',
+  up:'M7 14l5-5 5 5',down:'M7 10l5 5 5-5',
+  food:'M5 3v7a2 2 0 0 0 4 0V3M7 10v11M17 21V3c-2 1-3.5 3.5-3.5 7v3H17',
+  car:'M3 16v-4l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4h-2M7 16h10M3 12h18M3 16h2'+O(7,17,2)+O(17,17,2),
+  bag:'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2',
+  house:'M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5',
+  phone:'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',
+  health:'M20.5 9.5c0 5-8.5 10.5-8.5 10.5S3.5 14.5 3.5 9.5a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2zM7 12h3l1.5-2 2 4 1.5-2h2',
+  ticket:'M3 8a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.5a1.5 1.5 0 0 0 0 3V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.5a1.5 1.5 0 0 0 0-3zM15 7v2M15 11v2M15 15v2',
+  laptop:'M5 5h14a1 1 0 0 1 1 1v10H4V6a1 1 0 0 1 1-1zM2 19h20',
+  box:'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',
+  percent:'M19 5 5 19'+O(7,7,2.5)+O(17,17,2.5),
+  receipt:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6M9 16h3',
+  briefcase:'M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 13h18',
+  sparkle:'M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15v5M16 17.5h5',
+  wallet:'M4 7a2 2 0 0 1 2-2h11v3M4 7v11a2 2 0 0 0 2 2h14V8H6a2 2 0 0 1-2-1zM16 14h.01',
+  bank:'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18',
+  cash:'M2 7h20v10H2zM6 12h.01M18 12h.01'+O(12,12,2.5),
+  card:'M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20M6 15h4',
+  clockbag:'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2M12 12v3l2 1',
+  file:'M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6',
+  transfer:'M4 8h15l-4-4M20 16H5l4 4',
+  target:O(12,12,9)+O(12,12,5)+'M12 12h.01',
+  tag:'M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zM7.5 7.5h.01',
+  download:'M12 3v12M7 10l5 5 5-5M4 20h16',
+  check:'M5 12l5 5 9-10',
+  info:O(12,12,9)+'M12 11v5M12 8h.01',
+  more:'M5 12h.01M12 12h.01M19 12h.01',
+  coffee:'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.5a2 2 0 0 1 0 4H17M8 3v3M12 3v3',
+  zap:'M13 2 4 14h7l-1 8 9-12h-7z',
+  wifi:'M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01',
+  shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+  book:'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z',
+  gift:'M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9C10 5 7 5 7 7s2 2 5 2c3 0 5 0 5-2s-3-2-5 2',
+  shirt:'M9 3 4 5 2 10l4 1v10h12V11l4-1-2-5-5-2a3 3 0 0 1-6 0z',
+  fuel:'M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3',
+  game:'M7 8h10a5 5 0 0 1 0 10c-1.5 0-2.5-1-3.5-2h-3c-1 1-2 2-3.5 2A5 5 0 0 1 7 8zM8 11v4M6 13h4M16 12h.01M18 14h.01',
+  paw:O(6,10,1.7)+O(10,6,1.7)+O(14,6,1.7)+O(18,10,1.7)+'M12 12c-3 0-5 3.5-5 5.5S9 20 12 20s5 .5 5-2.5S15 12 12 12z',
+  baby:O(12,9,5)+'M10 9h.01M14 9h.01M10.5 11.5a2 2 0 0 0 3 0M7 21c0-3 2-5 5-5s5 2 5 5',
+  plane:'M10.5 13 3 11l1.5-1.5 7 .5 4.5-5a1.8 1.8 0 0 1 2.5 2.5l-5 4.5.5 7L13 21l-2-7.5-3 3V19l-1.5 1.5L5 17l-2.5-1.5L4 14h2.5z',
+  heart:'M20.5 9.5c0 5-8.5 10.5-8.5 10.5S3.5 14.5 3.5 9.5a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2z',
+  user:O(12,8,4)+'M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5',
+  trend:'M3 17l6-6 4 4 8-8M15 7h6v6',
+  coins:O(9,9,6)+'M15.5 9.5a6 6 0 1 1-6 6M9 6.5v5M7.5 8h2.5'
+};
+const PICK=['food','coffee','car','fuel','plane','bag','shirt','house','zap','wifi','phone','health','shield','ticket','game','book','gift','paw','baby','laptop','box','receipt','percent','card','briefcase','sparkle','wallet','coins','trend','user','heart','tag'];
+const I=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||IC.tag}"/></svg>`;
+
+/* ===================== data ===================== */
+const ACC_TYPES={
+  bank:{name:'บัญชีธนาคาร',ic:'bank',deferred:false},
+  cash:{name:'เงินสด',ic:'cash',deferred:false},
+  ewallet:{name:'e-Wallet',ic:'phone',deferred:false},
+  card:{name:'บัตรเครดิต',ic:'card',deferred:true},
+  paylater:{name:'Pay Later',ic:'clockbag',deferred:true},
+  loan:{name:'สินเชื่อ / หนี้อื่น',ic:'file',deferred:true}
+};
+const MODES={zero:'ผ่อน 0%',flat:'มีดอก (flat rate)',reducing:'มีดอก (ลดต้นลดดอก)'};
+function defaults(){
+  const e=(id,name)=>({id,kind:'expense',name,target:0});
+  return {version:1,startDate:today(),lastBackup:null,accounts:[],
+    categories:[
+      {id:'inc_job',kind:'income',name:'รายได้งานประจำ',sys:true},
+      {id:'inc_side',kind:'income',name:'รายได้งานเสริม',sys:true,needTag:true},
+      {id:'inc_other',kind:'income',name:'รายได้อื่นๆ'},
+      e('food','อาหาร/เครื่องดื่ม'),e('travel','เดินทาง/น้ำมัน'),e('shop','ช้อปปิ้ง'),e('home','ของใช้ในบ้าน'),
+      e('util','ค่าโทรศัพท์/เน็ต/ค่าน้ำไฟ'),e('health','สุขภาพ'),e('fun','บันเทิง/สังสรรค์'),e('gadget','เครื่องใช้ไฟฟ้า/แกดเจ็ต'),e('other','อื่นๆ'),
+      {id:'sys_interest',kind:'expense',name:'ดอกเบี้ย/ค่าธรรมเนียม',target:0,sys:true},
+      {id:'sys_opendebt',kind:'expense',name:'ชำระหนี้ยกมา',target:0,sys:true}
+    ],
+    txns:[],bills:[],insts:[]};
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.version&&Array.isArray(s.txns))return s}catch(e){}return defaults()}
+let S=load();
+let _pm=null;
+function save(){_pm=null;localStorage.setItem(KEY,JSON.stringify(S))}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+const acc=id=>S.accounts.find(a=>a.id===id);
+const accName=id=>{const a=acc(id);return a?a.name:'(ไม่พบบัญชี)'};
+const accIco=(a,cls='sm')=>`<div class="ico ${cls}">${I(a?ACC_TYPES[a.type].ic:'wallet')}</div>`;
+const cat=id=>S.categories.find(c=>c.id===id)||{id,name:'(ไม่ระบุหมวด)',kind:'expense'};
+const ICONS={inc_job:'briefcase',inc_side:'sparkle',inc_other:'wallet',food:'food',travel:'car',shop:'bag',home:'house',util:'phone',health:'health',fun:'ticket',gadget:'laptop',other:'box',sys_interest:'percent',sys_opendebt:'receipt'};
+const catKey=c=>{c=typeof c==='string'?cat(c):c;return IC[c.icon]?c.icon:(ICONS[c.id]||(c.kind==='income'?'wallet':'tag'))};
+const catIcon=c=>I(catKey(c));
+const isDef=a=>!!(a&&ACC_TYPES[a.type]&&ACC_TYPES[a.type].deferred);
+const cashAccs=()=>S.accounts.filter(a=>!isDef(a));
+const defAccs=()=>S.accounts.filter(isDef);
+
+/* ---------- installment schedule ---------- */
+function schedule(it){
+  const n=Math.max(1,Math.round(num(it.periods))),P=num(it.principal),out=[];
+  if(it.mode==='reducing'){
+    const i=num(it.rate)/100/12;let bal=P;const pmt=i?P*i/(1-Math.pow(1+i,-n)):P/n;
+    for(let k=1;k<=n;k++){const int=r2(bal*i);const pr=k===n?r2(bal):r2(pmt-int);bal=r2(bal-pr);out.push({n:k,pr,int})}
+  }else{
+    const I=it.mode==='flat'?r2(P*num(it.rate)/100*n):0;
+    const pp=Math.floor(P/n*100)/100,ip=Math.floor(I/n*100)/100;
+    for(let k=1;k<=n;k++)out.push({n:k,pr:pp,int:ip});
+    out[0].pr=r2(out[0].pr+P-pp*n);out[0].int=r2(out[0].int+I-ip*n);
+  }
+  out.forEach(o=>o.period=addMonths(it.firstPeriod||ym(today()),o.n-1));
+  return out;
+}
+
+/* ---------- debts on deferred accounts (card / paylater / loan) ---------- */
+function paidMap(){
+  if(_pm)return _pm;const m={};
+  for(const t of S.txns)if(t.type==='pay')for(const al of t.alloc||[])m[al.key]=r2((m[al.key]||0)+al.amount);
+  return _pm=m;
+}
+function debtItems(a){
+  const items=[],cut=a.cutDay||1;
+  if(num(a.opening)>0)items.push({key:'open:'+a.id,label:'หนี้ยกมา',cat:'sys_opendebt',amount:num(a.opening),date:S.startDate,kind:'open'});
+  for(const t of S.txns)if(t.type==='expense'&&t.accountId===a.id)
+    items.push({key:'t:'+t.id,label:(t.note||cat(t.categoryId).name),cat:t.categoryId,amount:num(t.amount),date:t.date,kind:'charge',txn:t.id});
+  for(const it of S.insts)if(it.accountId===a.id){
+    for(const p of schedule(it)){
+      if(p.n<=num(it.paidBefore))continue;
+      if(it.closedPeriod&&p.period>=it.closedPeriod)continue;
+      const d=dayOf(p.period,cut);
+      items.push({key:`i:${it.id}:${p.n}:p`,label:`${it.name} งวด ${p.n}/${it.periods}`,cat:it.categoryId,amount:p.pr,date:d,period:p.period,kind:'inst',inst:it.id,n:p.n});
+      if(p.int>0)items.push({key:`i:${it.id}:${p.n}:i`,label:`ดอกเบี้ย ${it.name} งวด ${p.n}`,cat:'sys_interest',amount:p.int,date:d,period:p.period,kind:'inst',inst:it.id,n:p.n});
+    }
+    if(it.closedPeriod&&num(it.closeAmount)>0){const d=dayOf(it.closedPeriod,cut);
+      items.push({key:`i:${it.id}:close`,label:`ปิดยอด ${it.name}`,cat:it.categoryId,amount:num(it.closeAmount),date:d,period:it.closedPeriod,kind:'inst',inst:it.id,n:'close'});}
+  }
+  const pm=paidMap();
+  for(const x of items){x.paid=r2(pm[x.key]||0);x.out=r2(x.amount-x.paid)}
+  return items.sort((x,y)=>x.date.localeCompare(y.date));
+}
+// carried-over debt is already owed, so it is always part of the current bill
+const inCycle=(x,cut)=>x.kind==='open'||x.date<=cut;
+function lastCut(a,date=today()){
+  if(!a.cutDay)return date;const m=ym(date),c=dayOf(m,a.cutDay);
+  return date>=c?c:dayOf(addMonths(m,-1),a.cutDay);
+}
+function dueFor(a,cutDate){
+  if(!a.dueDay)return null;const cm=ym(cutDate);
+  return (+a.dueDay>+(a.cutDay||0)&&a.cutDay)?dayOf(cm,a.dueDay):dayOf(addMonths(cm,1),a.dueDay);
+}
+function debtInfo(a){
+  const items=debtItems(a),cut=lastCut(a);
+  const total=sum(items,x=>x.out);
+  const billed=sum(items.filter(x=>inCycle(x,cut)),x=>x.out);
+  return {items,total,billed,cut,due:dueFor(a,cut)};
+}
+function cashBalance(a){
+  let b=num(a.opening);
+  for(const t of S.txns){
+    const v=num(t.amount);
+    if(t.type==='income'&&t.accountId===a.id)b+=v;
+    else if(t.type==='expense'&&t.accountId===a.id)b-=v;
+    else if(t.type==='pay'&&t.accountId===a.id)b-=v;
+    else if(t.type==='transfer'){if(t.accountId===a.id)b-=v;if(t.toAccountId===a.id)b+=v}
+  }
+  return r2(b);
+}
+
+/* ---------- monthly numbers (cash basis: card spend counted when the bill is paid) ---------- */
+function monthData(m){
+  const exp={},inc={},side={},outAcc={},swipe={},pend={};let E=0,I=0,P=0;
+  for(const t of S.txns){
+    if(ym(t.date)!==m)continue;const v=num(t.amount),a=acc(t.accountId);
+    if(t.type==='income'){add(inc,t.categoryId,v);I+=v;if(cat(t.categoryId).needTag)add(side,t.tag||'(ไม่ระบุลูกค้า)',v)}
+    else if(t.type==='expense'){if(isDef(a))add(swipe,t.accountId,v);else{add(exp,t.categoryId,v);E+=v;add(outAcc,t.accountId,v)}}
+    else if(t.type==='pay'){for(const al of t.alloc||[])add(exp,al.cat,al.amount);E+=v;add(outAcc,t.accountId,v)}
+  }
+  const end=dayOf(m,31);
+  for(const a of defAccs())for(const x of debtItems(a)){
+    if(x.out<=0)continue;
+    if(x.kind==='open'||(x.kind==='inst'?x.period<=m:x.date<=end)){add(pend,x.cat,x.out);P+=x.out}
+  }
+  return {exp,inc,side,outAcc,swipe,pend,E:r2(E),I:r2(I),P:r2(P)};
+}
+function tagList(){return [...new Set(S.txns.filter(t=>t.type==='income'&&t.tag).map(t=>t.tag))].sort()}
+
+/* ===================== UI state ===================== */
+let V={tab:'home',month:ym(today())};
+let F={},SH=null;
+const TITLES={home:'ภาพรวม',list:'รายการ',plan:'บิล & ผ่อน',summary:'สรุป',settings:'ตั้งค่า'};
+
+/* ---------- helpers ---------- */
+const fld=(label,inner)=>`<label class="f">${label}</label>${inner}`;
+const inp=(name,val,attrs='')=>`<input name="${name}" value="${esc(val??'')}" ${attrs}>`;
+const amtInp=(name,val,attrs='')=>inp(name,val,`inputmode="decimal" placeholder="0" autocomplete="off" ${attrs}`);
+const sel=(name,val,opts,attrs='')=>`<select name="${name}" ${attrs}>${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(val??'')?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+const seg=(k,val,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button type="button" data-a="seg" data-k="${k}" data-v="${v}" class="${v===val?'on':''}">${l}</button>`).join('')}</div>`;
+const accOpts=list=>list.map(a=>[a.id,`${a.name} · ${ACC_TYPES[a.type].name}`]);
+const catOpts=kind=>S.categories.filter(c=>c.kind===kind&&c.id!=='sys_opendebt').map(c=>[c.id,c.name]);
+const monthNav=()=>`<div class="monthnav"><button class="iconbtn" data-a="mon" data-arg="-1" aria-label="เดือนก่อน">${I('left')}</button><b>${mLabel(V.month)}</b><button class="iconbtn" data-a="mon" data-arg="1" aria-label="เดือนถัดไป">${I('right')}</button></div>`;
+function bar(paid,pend,target){
+  if(!target)return `<div class="delta">ไม่ได้ตั้งเป้า</div>`;
+  const base=Math.max(target,paid+pend,1);
+  const cls=target>0?(paid>target?'over':paid>=target*.8?'near':''):'';
+  return `<div class="bar ${cls}"><i class="paid" style="width:${paid/base*100}%"></i><i class="pend" style="width:${pend/base*100}%"></i></div>`;
+}
+
+/* ===================== render ===================== */
+function render(){
+  _pm=null;
+  $('#top').innerHTML=`<h1>${TITLES[V.tab]}</h1>${V.tab==='settings'?`<button class="iconbtn txt" data-a="tab" data-arg="home">เสร็จ</button>`:`<button class="iconbtn" data-a="tab" data-arg="settings" aria-label="ตั้งค่า">${I('settings')}</button>`}`;
+  const tabs=[['home','home','ภาพรวม'],['list','list','รายการ'],['add','plus','บันทึก'],['plan','calendar','บิล/ผ่อน'],['summary','chart','สรุป']];
+  $('#tabs').innerHTML=tabs.map(([k,ic,l])=>`<button class="${k==='add'?'add':''} ${V.tab===k?'on':''}" data-a="${k==='add'?'newTxn':'tab'}" data-arg="${k}"><span class="ic">${I(ic)}</span>${l}</button>`).join('');
+  $('#view').innerHTML=VIEWS[V.tab]();
+}
+
+const VIEWS={
+home(){
+  if(!S.accounts.length)return `<div class="card"><h2>เริ่มต้นใช้งาน</h2>
+    <p class="muted">เพิ่มบัญชีธนาคาร เงินสด บัตรเครดิต และ Shopee PayLater พร้อมยอดเงิน/หนี้ยกมา ณ วันที่เริ่มใช้แอพก่อน</p>
+    <button class="btn block" data-a="tab" data-arg="settings">ตั้งค่าบัญชีและยอดยกมา</button></div>`;
+  const m=V.month,d=monthData(m);
+  let h=hero(d);
+  const backupDays=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/864e5):null;
+  if(S.txns.length>5&&(backupDays===null||backupDays>=14))h+=`<div class="note tap" data-a="export">${I('download')}<span>${backupDays===null?'ยังไม่เคยสำรองข้อมูล':`สำรองข้อมูลล่าสุด ${backupDays} วันก่อน`} — แตะเพื่อสำรอง</span></div>`;
+  h+=incomeTargetCard(d);
+  h+=dueCard(m);
+  h+=budgetCard(d);
+  h+=shareCard(d,false);
+  h+=accountsCard();
+  return h;
+},
+list(){
+  const m=V.month,ts=S.txns.filter(t=>ym(t.date)===m).sort((a,b)=>b.date.localeCompare(a.date)||(b.ts||0)-(a.ts||0));
+  let h=monthNav();
+  if(!ts.length)return h+`<div class="card empty">ยังไม่มีรายการในเดือนนี้<br><br><button class="btn" data-a="newTxn">+ บันทึกรายการ</button></div>`;
+  let cur='',buf='';
+  for(const t of ts){
+    if(t.date!==cur){if(buf)h+=buf+'</div>';cur=t.date;h+=`<div class="datehd">${dLabel(t.date)}</div>`;buf='<div class="card" style="margin-top:0;padding-top:4px;padding-bottom:4px">'}
+    buf+=txnRow(t);
+  }
+  return h+buf+'</div>';
+},
+plan(){
+  let h=`<div class="card"><h2>บิลประจำ <button class="btn sm" data-a="newBill">+ เพิ่ม</button></h2>`;
+  h+=S.bills.length?S.bills.map(b=>`<div class="row tap" data-a="editBill" data-arg="${b.id}"><div class="ico sm">${catIcon(b.categoryId)}</div><div class="main"><div class="t">${esc(b.name)}${b.active===false?' <span class="pill">ปิดใช้งาน</span>':''}</div><div class="muted">ทุกวันที่ ${b.dueDay} · ${esc(accName(b.accountId))}</div></div><div class="num">${fmt(b.amount)}</div></div>`).join('')
+    :`<div class="empty">เช่น ค่าโทรศัพท์ ค่าเน็ต ค่าประกัน — ตั้งยอดไว้ แล้วกดจ่ายได้ทุกเดือน</div>`;
+  h+=`</div><div class="card"><h2>รายการผ่อน <button class="btn sm" data-a="newInst">+ เพิ่ม</button></h2>`;
+  const insts=S.insts.map(it=>({it,p:instProgress(it)})).sort((x,y)=>(x.p.remain===0)-(y.p.remain===0));
+  h+=insts.length?insts.map(({it,p})=>`<div class="row tap" data-a="viewInst" data-arg="${it.id}"><div class="ico sm">${catIcon(it.categoryId)}</div><div class="main">
+      <div class="t">${esc(it.name)} ${p.remain===0?'<span class="pill ok">ครบแล้ว</span>':''}</div>
+      <div class="muted">${MODES[it.mode]} · ${esc(accName(it.accountId))}</div>
+      <div class="muted">จ่ายแล้ว ${p.done}/${it.periods} งวด · จบ ${mShort(p.end)}</div>
+      ${bar(p.done,0,num(it.periods))}</div>
+      <div style="text-align:right"><div class="num">${fmt(p.per)}<span class="muted">/ด.</span></div><div class="muted num">เหลือ ${fmt(p.remain)}</div></div></div>`).join('')
+    :`<div class="empty">ผ่อน 0% / มีดอก — แอพแตกงวดให้อัตโนมัติ</div>`;
+  h+=`</div><div class="card"><h2>หนี้สินตามบัญชี</h2>`;
+  const ds=defAccs();
+  h+=ds.length?ds.map(a=>{const d=debtInfo(a);return `<div class="row">${accIco(a)}<div class="main"><div class="t">${esc(accName(a.id))}</div>
+      <div class="muted">ถึงรอบบิลแล้ว ${fmt(d.billed)}${d.due&&d.billed>0?` · ครบกำหนด ${dLabel(d.due)}`:''}</div></div>
+      <div style="text-align:right"><div class="num exp">${fmt(d.total)}</div>${d.billed>0?`<button class="btn sm" data-a="payCard" data-arg="${a.id}">จ่าย</button>`:''}</div></div>`}).join('')
+    :`<div class="empty">ยังไม่มีบัตรเครดิต / PayLater / สินเชื่อ</div>`;
+  return h+'</div>';
+},
+summary(){
+  const m=V.month,d=monthData(m);let h=monthNav();
+  // income
+  const incCats=S.categories.filter(c=>c.kind==='income'&&(d.inc[c.id]||num(c.target)>0));
+  const hasT=incCats.some(c=>num(c.target)>0);
+  h+=`<div class="card"><h2>รายรับ <span class="num inc">${fmt(d.I)}</span></h2>`;
+  h+=incCats.length?`<table><thead><tr><th>หมวด</th>${hasT?'<th>เป้า</th>':''}<th>ได้จริง</th>${hasT?'<th>%เป้า</th>':''}</tr></thead>${incCats.map(c=>{const t=num(c.target),a=d.inc[c.id]||0;return `<tr><td>${catIcon(c)}${esc(c.name)}</td>${hasT?`<td>${t?fmt(t):'–'}</td>`:''}<td>${fmt(a)}</td>${hasT?`<td class="${t&&a>=t?'inc':''}">${t?Math.round(a/t*100)+'%':''}</td>`:''}</tr>`}).join('')}</table>`:`<div class="empty">ไม่มีรายรับ</div>`;
+  const sides=Object.entries(d.side).sort((a,b)=>b[1]-a[1]);
+  if(sides.length)h+=`<label class="f">รายได้งานเสริม แยกตามลูกค้า</label><table>${sides.map(([k,v])=>`<tr><td>${I('tag')}${esc(k)}</td><td>${fmt(v)}</td><td class="muted">${Math.round(v/sum(sides,x=>x[1])*100)}%</td></tr>`).join('')}</table>`;
+  h+='</div>';
+  h+=shareCard(d,true);
+  // expense vs target
+  const ec=S.categories.filter(c=>c.kind==='expense'&&(num(c.target)>0||d.exp[c.id]||d.pend[c.id]));
+  const T=sum(ec,c=>num(c.target));
+  h+=`<div class="card"><h2>รายจ่ายเทียบเป้า</h2>`;
+  h+=ec.length?`<table><thead><tr><th>หมวด</th><th>เป้า</th><th>จ่ายจริง</th><th>คงเหลือ</th><th>ค้างบัตร</th></tr></thead><tbody>
+    ${ec.map(c=>{const t=num(c.target),a=d.exp[c.id]||0,left=t-a;return `<tr><td>${esc(c.name)}</td><td>${t?fmt(t):'–'}</td><td>${fmt(a)}</td><td class="${t&&left<0?'exp':''}">${t?fmt(left):'–'}</td><td class="muted">${d.pend[c.id]?fmt(d.pend[c.id]):''}</td></tr>`}).join('')}</tbody>
+    <tfoot><tr><td>รวม</td><td>${fmt(T)}</td><td>${fmt(d.E)}</td><td class="${T-d.E<0?'exp':''}">${fmt(T-d.E)}</td><td class="muted">${d.P?fmt(d.P):''}</td></tr></tfoot></table>
+    <div class="hint">“ค้างบัตร” = รูดแล้วแต่ยังไม่จ่ายบิล จะนับเป็นรายจ่ายในเดือนที่จ่าย</div>`:`<div class="empty">ไม่มีรายจ่าย</div>`;
+  h+='</div>';
+  // by account
+  const outs=cashAccs().filter(a=>d.outAcc[a.id]);const sw=defAccs().filter(a=>d.swipe[a.id]);
+  h+=`<div class="card"><h2>แยกตามบัญชี/บัตร</h2>`;
+  if(outs.length)h+=`<label class="f">เงินออกจากบัญชี (นับเป็นรายจ่ายเดือนนี้)</label><table>${outs.map(a=>`<tr><td>${esc(accName(a.id))}</td><td>${fmt(d.outAcc[a.id])}</td></tr>`).join('')}</table>`;
+  if(sw.length)h+=`<label class="f">ยอดรูดใหม่เดือนนี้ (รอจ่ายบิล)</label><table>${sw.map(a=>`<tr><td>${esc(accName(a.id))}</td><td>${fmt(d.swipe[a.id])}</td></tr>`).join('')}</table>`;
+  if(!outs.length&&!sw.length)h+=`<div class="empty">ไม่มีข้อมูล</div>`;
+  h+='</div>';
+  // 6 months chart
+  const ms=[...Array(6)].map((_,i)=>addMonths(m,i-5)),md=ms.map(x=>monthData(x));
+  const mx=Math.max(1,...md.map(x=>Math.max(x.I,x.E)));
+  h+=`<div class="card"><h2>6 เดือนล่าสุด</h2><div class="chart">${md.map((x,i)=>`<div class="col"><div class="bars"><i style="height:${x.I/mx*100}%;background:var(--chart-inc)"></i><i style="height:${x.E/mx*100}%;background:var(--chart-exp)"></i></div><div class="lb">${mShort(ms[i])}</div></div>`).join('')}</div>
+    <div class="legend"><span><i style="background:var(--chart-inc)"></i>รายรับ</span><span><i style="background:var(--chart-exp)"></i>รายจ่าย</span></div>
+    <table style="margin-top:8px"><thead><tr><th>เดือน</th><th>รายรับ</th><th>รายจ่าย</th><th>คงเหลือ</th></tr></thead>${md.map((x,i)=>`<tr><td>${mShort(ms[i])}</td><td>${fmt(x.I)}</td><td>${fmt(x.E)}</td><td class="${x.I-x.E<0?'exp':''}">${fmt(x.I-x.E)}</td></tr>`).join('')}</table></div>`;
+  // forecast
+  h+=forecastCard(addMonths(ym(today()),1));
+  return h;
+},
+settings(){
+  let h=`<div class="card"><h2>วันที่เริ่มใช้แอพ</h2><input type="date" data-set="startDate" value="${S.startDate}">
+    <div class="hint">ยอดเงินและหนี้ยกมาด้านล่าง คือยอด ณ วันนี้</div></div>`;
+  h+=`<div class="card"><h2>บัญชีเงิน & ยอดยกมา <button class="btn sm" data-a="newAcc">+ เพิ่ม</button></h2>`;
+  h+=S.accounts.length?S.accounts.map(a=>`<div class="row tap" data-a="editAcc" data-arg="${a.id}">${accIco(a)}<div class="main"><div class="t">${esc(accName(a.id))}</div>
+    <div class="muted">${ACC_TYPES[a.type].name}${isDef(a)?`${a.cutDay?` · ตัดรอบ ${a.cutDay}`:''}${a.dueDay?` · ครบกำหนด ${a.dueDay}`:''}`:''}</div></div>
+    <div style="text-align:right"><div class="muted">${isDef(a)?'หนี้ยกมา':'ยอดยกมา'}</div><div class="num">${fmt(a.opening||0)}</div></div></div>`).join('')
+    :`<div class="empty">ยังไม่มีบัญชี</div>`;
+  h+=`<div class="inline" style="flex-wrap:wrap;margin-top:8px">
+    <button class="btn sm sec" data-a="presetAcc" data-arg="bank">+ ธนาคาร</button>
+    <button class="btn sm sec" data-a="presetAcc" data-arg="cash">+ เงินสด</button>
+    <button class="btn sm sec" data-a="presetAcc" data-arg="card">+ บัตรเครดิต</button>
+    <button class="btn sm sec" data-a="presetAcc" data-arg="spl">+ Shopee PayLater</button>
+    <button class="btn sm sec" data-a="presetAcc" data-arg="loan">+ หนี้อื่น</button></div>
+    <div class="hint">ถ้ามีของที่ผ่อนค้างอยู่ ให้ใส่หนี้ยกมาเฉพาะยอดที่ไม่ใช่งวดผ่อน แล้วไปเพิ่มรายการผ่อนแยกในแท็บ “บิล/ผ่อน” (ใส่จำนวนงวดที่จ่ายไปแล้ว)</div></div>`;
+  h+=`<div class="card"><h2>หมวดรายจ่าย & เป้าต่อเดือน <button class="btn sm" data-a="newCat" data-arg="expense">+ เพิ่ม</button></h2>`;
+  h+=S.categories.filter(c=>c.kind==='expense').map(c=>`<div class="row"><div class="ico sm">${catIcon(c)}</div><div class="main tap" data-a="editCat" data-arg="${c.id}"><div class="t">${esc(c.name)}</div></div>
+    <div class="inline"><input data-target="${c.id}" value="${num(c.target)||''}" inputmode="decimal" placeholder="ไม่ตั้ง"></div></div>`).join('');
+  h+=`<div class="sumline"><b>รวมเป้ารายจ่าย</b><b class="num">${fmt(sum(S.categories.filter(c=>c.kind==='expense'),c=>num(c.target)))}</b></div></div>`;
+  h+=`<div class="card"><h2>หมวดรายรับ & เป้าต่อเดือน <button class="btn sm" data-a="newCat" data-arg="income">+ เพิ่ม</button></h2>`;
+  h+=S.categories.filter(c=>c.kind==='income').map(c=>`<div class="row"><div class="ico sm">${catIcon(c)}</div><div class="main tap" data-a="editCat" data-arg="${c.id}"><div class="t">${esc(c.name)}</div>${c.needTag?'<div class="muted">ใส่ชื่อลูกค้าทุกครั้ง</div>':''}</div>
+    <div class="inline"><input data-target="${c.id}" value="${num(c.target)||''}" inputmode="decimal" placeholder="เป้า/เดือน"></div></div>`).join('');
+  h+='</div>';
+  h+=`<div class="card"><h2>สำรองข้อมูล</h2><div class="muted">ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น ควรสำรองเป็นไฟล์ไว้ใน iCloud Drive/Files เป็นระยะ${S.lastBackup?` (ล่าสุด ${dLabel(new Date(S.lastBackup).toISOString().slice(0,10))})`:''}</div>
+    <div class="btns"><button class="btn" data-a="export">ส่งออกไฟล์สำรอง</button><button class="btn sec" data-a="import">นำเข้าไฟล์</button></div>
+    <button class="btn danger block" data-a="reset">ล้างข้อมูลทั้งหมด</button></div>`;
+  return h;
+}
+};
+
+function hero(d){
+  const net=d.I-d.E;
+  return `<div class="hero"><div class="monthnav"><button class="iconbtn" data-a="mon" data-arg="-1" aria-label="เดือนก่อน">${I('left')}</button><b>${mLabel(V.month)}</b><button class="iconbtn" data-a="mon" data-arg="1" aria-label="เดือนถัดไป">${I('right')}</button></div>
+    <div class="hl">คงเหลือเดือนนี้</div><div class="hv">${fmt(net)} <small>บาท</small></div>
+    <div class="hchips"><div class="hchip"><span>${I('up')} รายรับ</span><b>${fmt(d.I)}</b></div><div class="hchip"><span>${I('down')} รายจ่าย</span><b>${fmt(d.E)}</b></div></div>
+    ${d.P>0?`<div class="hnote">${I('card')}<span>ค้างในบัตร/PayLater ${fmt(d.P)} บาท · ยังไม่นับเป็นรายจ่าย</span></div>`:''}</div>`;
+}
+function incomeTargetCard(d){
+  const cs=S.categories.filter(c=>c.kind==='income'&&num(c.target)>0);
+  if(!cs.length)return '';
+  return `<div class="card"><h2><span class="ttl">${I('target')}เป้ารายได้</span></h2>${cs.map(c=>{
+    const t=num(c.target),a=d.inc[c.id]||0,left=r2(t-a);
+    const sides=c.needTag?Object.entries(d.side).sort((x,y)=>y[1]-x[1]):[];
+    return `<div class="bud"><div class="ico sm in">${catIcon(c)}</div><div class="main"><div class="top"><span>${esc(c.name)}</span><span class="num"><b>${fmt(a)}</b> <span class="muted">/ ${fmt(t)}</span></span></div>
+      <div class="bar goal ${a>=t?'done':''}"><i style="width:${Math.min(100,a/t*100)}%"></i></div>
+      <div class="delta">${left>0?`อีก ${fmt(left)} บาทถึงเป้า · ${Math.round(a/t*100)}%`:`${I('check')} ถึงเป้าแล้ว${left<0?` เกินมา ${fmt(-left)} บาท`:''}`}</div>
+      ${sides.length?`<div class="chips">${sides.map(([k,v])=>`<span class="chip">${I('tag')}${esc(k)} <b class="num">${fmt(v)}</b></span>`).join('')}</div>`:''}</div></div>`}).join('')}</div>`;
+}
+function shareRows(d,mode){
+  const src={};for(const k in d.exp)add(src,k,d.exp[k]);if(mode==='all')for(const k in d.pend)add(src,k,d.pend[k]);
+  return Object.entries(src).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+}
+function shareCard(d,full){
+  const mode=V.share||'paid';
+  let rows=shareRows(d,mode);const tot=sum(rows,r=>r[1]);
+  const toggle=`<div class="seg mini"><button data-a="share" data-arg="paid" class="${mode==='paid'?'on':''}">จ่ายจริง</button><button data-a="share" data-arg="all" class="${mode==='all'?'on':''}">รวมค้างบัตร</button></div>`;
+  let h=`<div class="card"><h2>สัดส่วนรายจ่าย ${toggle}</h2>`;
+  if(!rows.length)return h+`<div class="empty">ยังไม่มีรายจ่าย${mode==='paid'&&d.P>0?' (ลองดู “รวมค้างบัตร”)':''}</div></div>`;
+  if(!full&&rows.length>5){const rest=rows.slice(4);rows=rows.slice(0,4).concat([['__rest',sum(rest,r=>r[1]),rest.length]])}
+  const prev=full?Object.fromEntries(shareRows(monthData(addMonths(V.month,-1)),mode)):null;
+  h+=rows.map(([k,v,n])=>{
+    const pct=v/tot*100,isRest=k==='__rest';
+    let delta='';
+    if(full){const pv=prev[k]||0,df=r2(v-pv);delta=`<div class="delta">เดือนก่อน ${fmt(pv)}${df?` · <span class="${df>0?'up':'down'}">${df>0?I('up')+'เพิ่ม':I('down')+'ลด'} ${fmt(Math.abs(df))}</span>`:' · เท่าเดิม'}</div>`}
+    return `<div class="share"><div class="ico sm">${isRest?I('more'):catIcon(k)}</div><div class="main"><div class="top"><span>${isRest?`หมวดอื่นๆ (${n} หมวด)`:esc(cat(k).name)}</span><span class="num"><span class="pct">${pct<1?'<1':Math.round(pct)}%</span> <span class="muted">${fmt(v)}</span></span></div>
+      <div class="sbar"><i style="width:${pct}%"></i></div>${delta}</div></div>`}).join('');
+  h+=`<div class="sumline" style="margin-top:6px"><span class="muted">รวม</span><b class="num">${fmt(tot)}</b></div>`;
+  if(!full)h+=`<button class="btn link" data-a="tab" data-arg="summary">ดูทุกหมวด + เทียบเดือนก่อน ${I('right')}</button>`;
+  return h+'</div>';
+}
+function budgetCard(d){
+  const cs=S.categories.filter(c=>c.kind==='expense'&&(num(c.target)>0||d.exp[c.id]||d.pend[c.id]));
+  if(!cs.length)return `<div class="card"><h2><span class="ttl">${I('chart')}งบรายหมวด</span></h2><div class="empty">ตั้งเป้ารายจ่ายแต่ละหมวดได้ที่หน้าตั้งค่า</div></div>`;
+  const T=sum(cs,c=>num(c.target));
+  return `<div class="card"><h2><span class="ttl">${I('chart')}งบรายหมวด</span> <span class="muted num">${fmt(d.E)} / ${fmt(T)}</span></h2>${cs.map(c=>{
+    const t=num(c.target),p=d.exp[c.id]||0,q=d.pend[c.id]||0;
+    return `<div class="bud"><div class="ico sm">${catIcon(c)}</div><div class="main"><div class="top"><span>${esc(c.name)}</span><span class="num">${fmt(p)}${q?` <span class="muted">+ค้าง ${fmt(q)}</span>`:''} <span class="muted">/ ${t?fmt(t):'—'}</span></span></div>${bar(p,q,t)}</div></div>`}).join('')}
+    <div class="legend"><span><i style="background:var(--accent)"></i>จ่ายแล้ว</span><span><i style="background:var(--warn)"></i>ค้างในบัตร</span></div></div>`;
+}
+function billPaid(b,m){return S.txns.find(t=>t.billId===b.id&&t.billPeriod===m)}
+function dueCard(m){
+  const rows=[];const td=today();
+  for(const b of S.bills.filter(b=>b.active!==false)){
+    const t=billPaid(b,m),due=dayOf(m,b.dueDay);
+    let st;
+    if(t)st=isDef(acc(t.accountId))?`<span class="pill warn">รูดบัตรแล้ว ${fmt(t.amount)}</span>`:`<span class="pill ok">จ่ายแล้ว ${fmt(t.amount)}</span>`;
+    else st=`<button class="btn sm ${due<td?'':'sec'}" data-a="payBill" data-arg="${b.id}">จ่าย ${fmt(b.amount)}</button>`;
+    rows.push({due,h:`<div class="row"><div class="main"><div class="t">${esc(b.name)}</div><div class="muted">${!t&&due<td?'<span class="pill bad">เลยกำหนด</span> ':''}ครบ ${dLabel(due)} · ${esc(accName(b.accountId))}</div></div>${st}</div>`});
+  }
+  if(m===ym(td))for(const a of defAccs()){
+    const d=debtInfo(a);if(d.billed<=0)continue;
+    rows.push({due:d.due||d.cut,h:`<div class="row">${accIco(a)}<div class="main"><div class="t">บิล ${esc(accName(a.id))}</div><div class="muted">${d.due?`${d.due<td?'<span class="pill bad">เลยกำหนด</span> ':''}ครบ ${dLabel(d.due)}`:'ถึงรอบแล้ว'}</div></div><button class="btn sm" data-a="payCard" data-arg="${a.id}">จ่าย ${fmt(d.billed)}</button></div>`});
+  }
+  if(!rows.length)return '';
+  rows.sort((x,y)=>x.due.localeCompare(y.due));
+  return `<div class="card"><h2><span class="ttl">${I('receipt')}บิลที่ต้องจ่ายเดือนนี้</span></h2>${rows.map(r=>r.h).join('')}</div>`;
+}
+function accountsCard(){
+  const cs=cashAccs(),ds=defAccs();
+  const cashT=sum(cs,a=>cashBalance(a)),debtT=sum(ds,a=>debtInfo(a).total);
+  let h=`<div class="card"><h2><span class="ttl">${I('wallet')}เงินในบัญชี</span> <span class="num">${fmt(cashT)}</span></h2>`;
+  h+=cs.map(a=>`<div class="row">${accIco(a)}<div class="main t">${esc(accName(a.id))}</div><div class="num ${cashBalance(a)<0?'exp':''}">${fmt(cashBalance(a))}</div></div>`).join('')||'<div class="empty">—</div>';
+  h+=`</div>`;
+  if(ds.length){
+    h+=`<div class="card"><h2><span class="ttl">${I('card')}หนี้สิน</span> <span class="num exp">${fmt(debtT)}</span></h2>`;
+    h+=ds.map(a=>{const d=debtInfo(a),lim=num(a.limit);return `<div class="row">${accIco(a)}<div class="main"><div class="t">${esc(accName(a.id))}</div>
+      <div class="muted">ถึงรอบบิล ${fmt(d.billed)}${lim?` · วงเงินเหลือ ${fmt(lim-d.total)}`:''}</div></div><div class="num">${fmt(d.total)}</div></div>`}).join('');
+    h+=`<div class="hint">หนี้รวมยอดผ่อนทุกงวดที่ยังไม่จ่าย</div></div>`;
+  }
+  h+=`<div class="card"><div class="sumline"><b>ความมั่งคั่งสุทธิ (เงิน − หนี้)</b><b class="num ${cashT-debtT<0?'exp':''}">${fmt(cashT-debtT)}</b></div></div>`;
+  return h;
+}
+function forecastCard(nm){
+  let rows=[];
+  for(const b of S.bills.filter(b=>b.active!==false&&!isDef(acc(b.accountId))))rows.push([`บิล: ${b.name}`,num(b.amount)]);
+  for(const a of defAccs()){
+    const items=debtItems(a).filter(x=>x.out>0&&(x.kind==='inst'?x.period<=nm:true));
+    const v=sum(items,x=>x.out);
+    const bills=sum(S.bills.filter(b=>b.active!==false&&b.accountId===a.id&&!billPaid(b,ym(today()))),b=>num(b.amount));
+    if(v+bills>0)rows.push([`${accName(a.id)} (ค้าง + งวดผ่อน${bills?' + บิลที่จะรูด':''})`,r2(v+bills)]);
+  }
+  if(!rows.length)return '';
+  return `<div class="card"><h2>คาดการณ์เงินออก ${mLabel(nm)}</h2><table>${rows.map(([l,v])=>`<tr><td>${esc(l)}</td><td>${fmt(v)}</td></tr>`).join('')}
+    <tfoot><tr><td>รวมโดยประมาณ</td><td>${fmt(sum(rows,x=>x[1]))}</td></tr></tfoot></table><div class="hint">ยังไม่รวมค่าใช้จ่ายประจำวันที่จะเกิดขึ้นใหม่</div></div>`;
+}
+function txnRow(t){
+  let title,sub,amt,cls='',extra='',ic=t.categoryId?catIcon(t.categoryId):I(t.type==='transfer'?'transfer':'card');
+  if(t.type==='income'){title=cat(t.categoryId).name+(t.tag?` · ${t.tag}`:'');sub=accName(t.accountId);amt='+'+fmt(t.amount);cls='inc'}
+  else if(t.type==='expense'){
+    title=cat(t.categoryId).name;sub=accName(t.accountId);amt='-'+fmt(t.amount);cls='exp';
+    if(isDef(acc(t.accountId))){const p=paidMap()['t:'+t.id]||0;extra=p>=num(t.amount)?'<span class="pill ok">จ่ายบิลแล้ว</span>':p>0?'<span class="pill warn">จ่ายบางส่วน</span>':'<span class="pill warn">ค้างในบัตร</span>';cls='muted'}
+  }
+  else if(t.type==='transfer'){title='โอนเงิน';sub=`${accName(t.accountId)} → ${accName(t.toAccountId)}`;amt=fmt(t.amount)}
+  else if(t.type==='pay'){title=`จ่ายบิล ${acc(t.toAccountId)?.name||''}`;sub=`จาก ${accName(t.accountId)}`;amt='-'+fmt(t.amount);cls='exp'}
+  return `<div class="row tap" data-a="editTxn" data-arg="${t.id}"><div class="ico ${t.type==='income'?'in':''}">${ic}</div><div class="main"><div class="t">${esc(title)}</div><div class="muted t">${esc(sub)}${t.note?' · '+esc(t.note):''}</div></div>
+    <div style="text-align:right"><div class="num ${cls}">${amt}</div>${extra}</div></div>`;
+}
+function instProgress(it){
+  const a=acc(it.accountId);const sch=schedule(it);
+  const items=a?debtItems(a).filter(x=>x.inst===it.id):[];
+  const byN={};for(const x of items){(byN[x.n]=byN[x.n]||[]).push(x)}
+  let done=num(it.paidBefore);
+  for(const k in byN){if(k!=='close'&&byN[k].every(x=>x.out<=0))done++}
+  const closedDone=byN.close&&byN.close.every(x=>x.out<=0);
+  if(closedDone)done=num(it.periods);
+  const p0=sch[sch.length-1];
+  return {done:Math.min(done,num(it.periods)),remain:sum(items,x=>x.out),per:r2(sch[Math.min(1,sch.length-1)].pr+sch[Math.min(1,sch.length-1)].int),end:it.closedPeriod||p0.period,sch,byN};
+}
+
+/* ===================== sheets (forms) ===================== */
+function openSheet(name,init){SH=name;F=init||{};renderSheet();$('#sheet').classList.remove('hidden')}
+function closeSheet(){SH=null;$('#sheet').classList.add('hidden');$('#sheet').innerHTML=''}
+function renderSheet(){
+  const s=SHEETS[SH],old=$('#sheet .panel'),sc=old?old.scrollTop:0;
+  $('#sheet').innerHTML=`<div class="panel"><h3><span>${s.title(F)}</span><button class="iconbtn" data-a="close" aria-label="ปิด">${I('close')}</button></h3>${s.body(F)}</div>`;
+  $('#sheet .panel').scrollTop=sc;
+}
+function updateLive(){const el=$('#live');if(el&&SHEETS[SH].live)el.innerHTML=SHEETS[SH].live(F)}
+
+const SHEETS={
+txn:{
+  title:f=>f.id?'แก้ไขรายการ':'บันทึกรายการ',
+  body(f){
+    const t=f.type;let h='';
+    if(!f.id)h+=seg('type',t,[['expense','รายจ่าย'],['income','รายรับ'],['transfer','โอน'],['pay','จ่ายบัตร/หนี้']]);
+    if(f.billId)h+=`<div class="note">บิลประจำ: ${esc(S.bills.find(b=>b.id===f.billId)?.name||'')} (${mLabel(f.billPeriod)})</div>`;
+    h+=fld('จำนวนเงิน (บาท)',amtInp('amount',f.amount,'class="big"'));
+    h+=fld('วันที่',inp('date',f.date,'type="date"'));
+    if(t==='transfer'){
+      h+=fld('จากบัญชี',sel('accountId',f.accountId,accOpts(cashAccs())));
+      h+=fld('ไปบัญชี',sel('toAccountId',f.toAccountId,accOpts(cashAccs())));
+    }else if(t==='income'){
+      h+=fld('เข้าบัญชี',sel('accountId',f.accountId,accOpts(cashAccs())));
+      h+=fld('หมวดรายรับ',sel('categoryId',f.categoryId,catOpts('income'),'data-rr'));
+      if(cat(f.categoryId).needTag)h+=fld('ลูกค้า / แหล่งรายได้ (tag)',inp('tag',f.tag,'list="taglist" placeholder="เช่น บริษัท ABC" autocomplete="off"')+`<datalist id="taglist">${tagList().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`);
+    }else{
+      h+=fld('จ่ายจาก',sel('accountId',f.accountId,accOpts(S.accounts),'data-rr'));
+      if(isDef(acc(f.accountId)))h+=`<div class="hint">${I('info')}<span>จะนับเป็นรายจ่ายเมื่อจ่ายบิลของ ${esc(acc(f.accountId).name)}</span></div>`;
+      h+=fld('หมวด',sel('categoryId',f.categoryId,catOpts('expense')));
+    }
+    h+=fld('บันทึกช่วยจำ',inp('note',f.note,'placeholder="(ไม่บังคับ)"'));
+    if(f.id&&f.type==='expense'&&(paidMap()['t:'+f.id]||0)>0)h+=`<div class="warnbox">รายการนี้ถูกจ่ายบิลไปแล้ว ${fmt(paidMap()['t:'+f.id])} บาท ถ้าแก้ยอด ยอดค้างจะคำนวณใหม่</div>`;
+    h+=`<div class="btns">${f.id?'<button class="btn danger" data-a="delTxn">ลบ</button>':''}<button class="btn" data-a="saveTxn">บันทึก</button></div>`;
+    return h;
+  }
+},
+pay:{
+  title:()=>'จ่ายบิลบัตร / หนี้',
+  body(f){
+    const ds=defAccs();
+    if(!ds.length)return `<div class="empty">ยังไม่มีบัตรเครดิต / PayLater / สินเชื่อ</div>`;
+    const a=acc(f.accountId)||ds[0];f.accountId=a.id;
+    if(!f.cutoff)f.cutoff=lastCut(a);
+    const items=debtItems(a).filter(x=>x.out>0);
+    const k=a.id+'|'+f.cutoff;
+    if(f.selFor!==k){f.selFor=k;f.sel={};items.forEach(x=>{if(inCycle(x,f.cutoff))f.sel[x.key]=true});f.amtTouched=false}
+    let h=seg('type','pay',[['expense','รายจ่าย'],['income','รายรับ'],['transfer','โอน'],['pay','จ่ายบัตร/หนี้']]);
+    h+=fld('จ่ายบิลของ',sel('accountId',a.id,accOpts(ds),'data-rr'));
+    h+=fld('จ่ายจากบัญชี',sel('fromId',f.fromId,accOpts(cashAccs())));
+    h+=fld('วันที่จ่าย (นับเป็นรายจ่ายของเดือนนี้)',inp('date',f.date,'type="date"'));
+    h+=fld('รวมรายการถึงวันตัดรอบ',inp('cutoff',f.cutoff,'type="date" data-rr'));
+    const inR=items.filter(x=>inCycle(x,f.cutoff)),later=items.filter(x=>!inCycle(x,f.cutoff));
+    const row=x=>`<label class="chk"><input type="checkbox" data-a="selItem" data-arg="${esc(x.key)}" ${f.sel[x.key]?'checked':''}><div class="main"><div class="t">${esc(x.label)}</div><div class="muted">${dLabel(x.date)} · ${esc(cat(x.cat).name)}${x.paid>0?` · จ่ายไปแล้ว ${fmt(x.paid)}`:''}</div></div><div class="num">${fmt(x.out)}</div></label>`;
+    h+=`<label class="f">รายการในรอบบิล (${inR.length})</label>`+(inR.length?inR.map(row).join(''):`<div class="empty">ไม่มีรายการค้างถึงวันตัดรอบ</div>`);
+    if(later.length)h+=`<details><summary>ยังไม่ถึงรอบ (${later.length}) — เลือกได้ถ้าต้องการจ่ายล่วงหน้า</summary>${later.map(row).join('')}</details>`;
+    const S_=sum(items.filter(x=>f.sel[x.key]),x=>x.out);
+    if(!f.amtTouched)f.amount=S_?String(S_):'';
+    h+=`<div class="sumline"><span>ยอดรายการที่เลือก</span><b class="num">${fmt(S_)}</b></div>`;
+    h+=fld('ยอดที่จ่ายจริง',amtInp('amount',f.amount,'class="big" data-live data-touch'));
+    h+=`<div id="live">${this.live(f)}</div>`;
+    h+=`<div class="btns"><button class="btn" data-a="savePay">บันทึกการจ่าย</button></div>`;
+    return h;
+  },
+  live(f){
+    const a=acc(f.accountId);if(!a)return '';
+    const S_=sum(debtItems(a).filter(x=>x.out>0&&f.sel[x.key]),x=>x.out),A=num(f.amount);
+    if(A>S_+0.005)return `<div class="warnbox">ยอดจ่ายมากกว่ารายการที่เลือก ${fmt(A-S_)} บาท — เลือกรายการเพิ่ม หรือแก้ยอด</div>`;
+    if(A>0&&A<S_-0.005)return `<div class="warnbox">จ่ายบางส่วน: แอพจะเกลี่ยยอดตามสัดส่วนของแต่ละรายการ ส่วนที่เหลือ ${fmt(S_-A)} บาทยังค้างอยู่ (ดอกเบี้ยบัตรที่เกิดขึ้น ให้บันทึกเป็นรายจ่ายหมวดดอกเบี้ยบนบัตรนั้น)</div>`;
+    return `<div class="hint">ยอดนี้จะแยกลงหมวดตามรายการที่เลือก</div>`;
+  }
+},
+payView:{
+  title:()=>'รายละเอียดการจ่ายบิล',
+  body(f){
+    const t=S.txns.find(x=>x.id===f.id);
+    const byCat={};for(const al of t.alloc||[])add(byCat,al.cat,al.amount);
+    return `<div class="sumline"><span>จ่ายบิล</span><b>${esc(accName(t.toAccountId))}</b></div>
+      <div class="sumline"><span>จากบัญชี</span><b>${esc(accName(t.accountId))}</b></div>
+      <div class="sumline"><span>วันที่</span><b>${dLabel(t.date)}</b></div>
+      <div class="sumline"><span>ยอด</span><b class="num">${fmt(t.amount)}</b></div>
+      <label class="f">นับเป็นรายจ่ายตามหมวด</label><table>${Object.entries(byCat).map(([c,v])=>`<tr><td>${esc(cat(c).name)}</td><td>${fmt(v)}</td></tr>`).join('')}</table>
+      <details><summary>รายการที่ชำระ (${(t.alloc||[]).length})</summary><table>${(t.alloc||[]).map(al=>`<tr><td>${esc(al.label)}</td><td>${fmt(al.amount)}</td></tr>`).join('')}</table></details>
+      <div class="btns"><button class="btn danger" data-a="delTxn">ลบการจ่ายนี้</button></div>
+      <div class="hint">ลบแล้ว รายการทั้งหมดจะกลับไปเป็นยอดค้างในบัตร</div>`;
+  }
+},
+acc:{
+  title:f=>f.id?'แก้ไขบัญชี':'เพิ่มบัญชี',
+  body(f){
+    const d=ACC_TYPES[f.type]?.deferred;
+    let h=fld('ประเภท',sel('type',f.type,Object.entries(ACC_TYPES).map(([k,v])=>[k,v.name]),'data-rr'));
+    h+=fld('ชื่อ',inp('name',f.name,'placeholder="เช่น กสิกร ออมทรัพย์"'));
+    h+=fld(d?`หนี้ยกมา ณ ${dLabel(S.startDate)} (บาท)`:`ยอดเงินยกมา ณ ${dLabel(S.startDate)} (บาท)`,amtInp('opening',f.opening));
+    if(d){
+      h+=`<div class="hint">ใส่ยอดค้างที่ยังไม่ได้จ่าย ไม่ต้องรวมงวดผ่อนในอนาคต (เพิ่มรายการผ่อนแยกที่แท็บ บิล/ผ่อน)</div>`;
+      if(f.type!=='loan')h+=fld('วงเงิน (ไม่บังคับ)',amtInp('limit',f.limit));
+      h+=`<div style="display:flex;gap:8px"><div style="flex:1">${fld('วันตัดรอบบิล',inp('cutDay',f.cutDay,'inputmode="numeric" placeholder="1-31"'))}</div><div style="flex:1">${fld('วันครบกำหนดชำระ',inp('dueDay',f.dueDay,'inputmode="numeric" placeholder="1-31"'))}</div></div>`;
+    }
+    h+=`<div class="btns">${f.id?'<button class="btn danger" data-a="delAcc">ลบ</button>':''}<button class="btn" data-a="saveAcc">บันทึก</button></div>`;
+    return h;
+  }
+},
+cat:{
+  title:f=>f.id?'แก้ไขหมวด':'เพิ่มหมวด',
+  body(f){
+    if(!IC[f.icon])f.icon=catKey(f.id?cat(f.id):{kind:f.kind});
+    let h=fld('ชื่อหมวด',inp('name',f.name));
+    h+=fld('ไอคอน',`<div class="picker">${PICK.concat(PICK.includes(f.icon)?[]:[f.icon]).map(k=>`<button type="button" data-a="pickIcon" data-arg="${k}" class="${k===f.icon?'on':''}" aria-label="${k}">${I(k)}</button>`).join('')}</div>`);
+    h+=fld(f.kind==='income'?'เป้ารายได้ต่อเดือน (บาท)':'เป้ารายจ่ายต่อเดือน (บาท)',amtInp('target',f.target,'placeholder="ไม่ตั้ง"'));
+    if(f.kind==='income'&&!f.sys)h+=`<label class="chk"><input type="checkbox" name="needTag" ${f.needTag?'checked':''}><div class="main">ต้องใส่ชื่อลูกค้า (tag) ทุกครั้ง</div></label>`;
+    if(f.sys)h+=`<div class="hint">หมวดของระบบ เปลี่ยนชื่อได้แต่ลบไม่ได้</div>`;
+    h+=`<div class="btns">${f.id&&!f.sys?'<button class="btn danger" data-a="delCat">ลบ</button>':''}<button class="btn" data-a="saveCat">บันทึก</button></div>`;
+    return h;
+  }
+},
+bill:{
+  title:f=>f.id?'แก้ไขบิลประจำ':'เพิ่มบิลประจำ',
+  body(f){
+    let h=fld('ชื่อบิล',inp('name',f.name,'placeholder="เช่น ค่าโทรศัพท์ AIS"'));
+    h+=fld('ยอดต่อเดือน (บาท)',amtInp('amount',f.amount));
+    h+=fld('ครบกำหนดทุกวันที่',inp('dueDay',f.dueDay,'inputmode="numeric" placeholder="1-31"'));
+    h+=fld('จ่ายจาก / ตัดบัตร',sel('accountId',f.accountId,accOpts(S.accounts)));
+    h+=fld('หมวด',sel('categoryId',f.categoryId,catOpts('expense')));
+    h+=`<label class="chk"><input type="checkbox" name="active" ${f.active!==false?'checked':''}><div class="main">ใช้งานอยู่</div></label>`;
+    h+=`<div class="hint">ทุกเดือนบิลนี้จะขึ้นในหน้าภาพรวม กด “จ่าย” แล้วแก้ยอดได้ถ้าเดือนนั้นไม่เท่าเดิม</div>`;
+    h+=`<div class="btns">${f.id?'<button class="btn danger" data-a="delBill">ลบ</button>':''}<button class="btn" data-a="saveBill">บันทึก</button></div>`;
+    return h;
+  }
+},
+inst:{
+  title:f=>f.id?'แก้ไขรายการผ่อน':'เพิ่มรายการผ่อน',
+  body(f){
+    let h=seg('mode',f.mode,[['zero','0%'],['flat','มีดอก flat'],['reducing','ลดต้นลดดอก']]);
+    h+=fld('ชื่อสินค้า/รายการ',inp('name',f.name,'placeholder="เช่น iPhone 17"'));
+    h+=fld('ผ่อนผ่าน',sel('accountId',f.accountId,accOpts(defAccs())));
+    h+=fld('หมวด',sel('categoryId',f.categoryId,catOpts('expense')));
+    h+=fld('ราคา/เงินต้น (บาท)',amtInp('principal',f.principal,'data-live'));
+    if(f.mode==='flat')h+=fld('ดอกเบี้ยต่อเดือน (%)',amtInp('rate',f.rate,'data-live placeholder="เช่น 0.89"'));
+    if(f.mode==='reducing')h+=fld('ดอกเบี้ยต่อปี (%)',amtInp('rate',f.rate,'data-live placeholder="เช่น 18"'));
+    h+=fld('จำนวนงวด (เดือน)',inp('periods',f.periods,'inputmode="numeric" data-live'));
+    h+=fld('งวดแรกเข้าบิลเดือน',inp('firstPeriod',f.firstPeriod,'type="month" data-live'));
+    h+=fld('งวดที่จ่ายไปแล้วก่อนเริ่มใช้แอพ',inp('paidBefore',f.paidBefore,'inputmode="numeric" placeholder="0" data-live'));
+    h+=`<div id="live">${this.live(f)}</div>`;
+    if(f.id&&instHasPay(f.id))h+=`<div class="warnbox">มีงวดที่จ่ายไปแล้ว ถ้าเปลี่ยนยอด/จำนวนงวด ยอดค้างจะคำนวณใหม่</div>`;
+    h+=`<div class="btns"><button class="btn" data-a="saveInst">บันทึก</button></div>`;
+    return h;
+  },
+  live(f){
+    const P=num(f.principal),n=Math.round(num(f.periods));
+    if(!P||!n||!f.firstPeriod)return `<div class="hint">ใส่ราคา จำนวนงวด และเดือนงวดแรก เพื่อดูตารางงวด</div>`;
+    const sch=schedule({...f,periods:n}),I=sum(sch,x=>x.int),pb=num(f.paidBefore);
+    const rem=sch.filter(x=>x.n>pb);
+    return `<div class="card" style="margin:12px 0 0"><div class="sumline"><span>งวดละ</span><b class="num">${fmt(sch[Math.min(1,n-1)].pr+sch[Math.min(1,n-1)].int)}</b></div>
+      <div class="sumline"><span>ดอกเบี้ยรวม</span><b class="num">${fmt(I)}</b></div>
+      <div class="sumline"><span>ยอดผ่อนรวม</span><b class="num">${fmt(P+I)}</b></div>
+      <div class="sumline"><span>หนี้คงเหลือ (${rem.length} งวด)</span><b class="num exp">${fmt(sum(rem,x=>x.pr+x.int))}</b></div>
+      <div class="sumline"><span>งวดสุดท้าย</span><b>${mLabel(sch[n-1].period)}</b></div>
+      <details><summary>ตารางงวด</summary><table><thead><tr><th>งวด</th><th>เดือน</th><th>เงินต้น</th><th>ดอก</th><th>รวม</th></tr></thead>${sch.map(x=>`<tr class="${x.n<=pb?'muted':''}"><td>${x.n}</td><td>${mShort(x.period)}</td><td>${fmt(x.pr)}</td><td>${fmt(x.int)}</td><td>${fmt(x.pr+x.int)}</td></tr>`).join('')}</table></details></div>`;
+  }
+},
+instView:{
+  title:f=>esc(S.insts.find(x=>x.id===f.id)?.name||''),
+  body(f){
+    const it=S.insts.find(x=>x.id===f.id),p=instProgress(it),pb=num(it.paidBefore);
+    let h=`<div class="muted">${MODES[it.mode]}${it.mode!=='zero'?` ${it.rate}%${it.mode==='flat'?'/เดือน':'/ปี'}`:''} · ${esc(accName(it.accountId))} · ${esc(cat(it.categoryId).name)}</div>
+      <div class="sumline"><span>ราคา/เงินต้น</span><b class="num">${fmt(it.principal)}</b></div>
+      <div class="sumline"><span>จ่ายแล้ว</span><b>${p.done}/${it.periods} งวด</b></div>
+      <div class="sumline"><span>หนี้คงเหลือ</span><b class="num exp">${fmt(p.remain)}</b></div>`;
+    h+=`<table><thead><tr><th>งวด</th><th>เดือน</th><th>ยอด</th><th>สถานะ</th></tr></thead>`;
+    for(const x of p.sch){
+      let st;
+      if(x.n<=pb)st='<span class="pill">ก่อนใช้แอพ</span>';
+      else if(it.closedPeriod&&x.period>=it.closedPeriod)st='<span class="pill">ปิดยอดแล้ว</span>';
+      else{const its=p.byN[x.n]||[],o=sum(its,y=>y.out),pd=sum(its,y=>y.paid);st=o<=0?'<span class="pill ok">จ่ายแล้ว</span>':pd>0?'<span class="pill warn">บางส่วน</span>':x.period<=ym(today())?'<span class="pill warn">ค้าง</span>':'<span class="pill">รอ</span>'}
+      h+=`<tr><td>${x.n}</td><td>${mShort(x.period)}</td><td>${fmt(x.pr+x.int)}</td><td>${st}</td></tr>`;
+    }
+    if(it.closedPeriod)h+=`<tr><td colspan="2">ปิดยอด ${mShort(it.closedPeriod)}</td><td>${fmt(it.closeAmount)}</td><td>${(p.byN.close||[]).every(y=>y.out<=0)?'<span class="pill ok">จ่ายแล้ว</span>':'<span class="pill warn">ค้าง</span>'}</td></tr>`;
+    h+='</table>';
+    h+=`<div class="btns"><button class="btn sec" data-a="editInst">แก้ไข</button>${p.remain>0&&!it.closedPeriod?'<button class="btn sec" data-a="closeInst">ปิดยอดก่อนกำหนด</button>':''}</div>
+      <div class="btns">${it.closedPeriod?'<button class="btn danger" data-a="unCloseInst">ยกเลิกการปิดยอด</button>':''}<button class="btn danger" data-a="delInst">ลบรายการผ่อน</button></div>`;
+    return h;
+  }
+},
+instClose:{
+  title:()=>'ปิดยอดผ่อนก่อนกำหนด',
+  body(f){
+    return `<div class="hint">งวดตั้งแต่เดือนที่ปิดยอดเป็นต้นไปจะถูกยกเลิก แล้วแทนด้วยยอดปิดบัญชีก้อนเดียว (ดูยอดจากแอพธนาคาร/บัตร)</div>`+
+      fld('ปิดยอดในรอบบิลเดือน',inp('closedPeriod',f.closedPeriod,'type="month"'))+
+      fld('ยอดปิดบัญชี (บาท)',amtInp('closeAmount',f.closeAmount))+
+      `<div class="btns"><button class="btn" data-a="saveClose">ยืนยันปิดยอด</button></div>`;
+  }
+}
+};
+function instHasPay(id){const pm=paidMap();return Object.keys(pm).some(k=>k.startsWith(`i:${id}:`)&&pm[k]>0)}
+
+/* ===================== actions ===================== */
+function need(cond,msg){if(!cond){toast(msg);throw 'v'}}
+const ACT={
+  tab(arg){V.tab=arg;render();window.scrollTo(0,0)},
+  mon(arg){V.month=addMonths(V.month,+arg);render()},
+  share(arg){V.share=arg;render()},
+  pickIcon(k){F.icon=k;renderSheet()},
+  close:closeSheet,
+  seg(_,el){
+    const k=el.dataset.k,v=el.dataset.v;
+    if(k==='type'&&(v==='pay'||SH==='pay')){
+      if(v==='pay')return ACT.payCard();
+      return openSheet('txn',newTxnState(v));
+    }
+    F[k]=v;if(k==='type'&&v==='income'&&cat(F.categoryId).kind!=='income')F.categoryId='inc_job';
+    if(k==='type'&&v==='expense'&&cat(F.categoryId).kind!=='expense')F.categoryId='food';
+    if(k==='type'&&v==='transfer'){const cs=cashAccs();if(isDef(acc(F.accountId)))F.accountId=cs[0]?.id;F.toAccountId=(cs.find(a=>a.id!==F.accountId)||cs[0])?.id}
+    if(k==='type'&&v==='income'&&isDef(acc(F.accountId)))F.accountId=cashAccs()[0]?.id;
+    renderSheet();
+  },
+  newTxn(){
+    if(!S.accounts.length){toast('เพิ่มบัญชีก่อนนะครับ');return ACT.tab('settings')}
+    openSheet('txn',newTxnState('expense'));
+  },
+  editTxn(id){
+    const t=S.txns.find(x=>x.id===id);if(!t)return;
+    if(t.type==='pay')return openSheet('payView',{id});
+    openSheet('txn',{...t,amount:String(t.amount)});
+  },
+  saveTxn(){
+    try{
+      const f=F,a=num(f.amount);
+      need(a>0,'ใส่จำนวนเงิน');need(f.date,'ใส่วันที่');need(acc(f.accountId),'เลือกบัญชี');
+      if(f.type==='transfer'){need(acc(f.toAccountId),'เลือกบัญชีปลายทาง');need(f.toAccountId!==f.accountId,'บัญชีต้นทางและปลายทางต้องต่างกัน')}
+      else need(f.categoryId,'เลือกหมวด');
+      if(f.type==='income'&&cat(f.categoryId).needTag)need((f.tag||'').trim(),'ใส่ชื่อลูกค้า/แหล่งรายได้');
+      const t={id:f.id||uid(),ts:f.ts||Date.now(),type:f.type,date:f.date,amount:r2(a),accountId:f.accountId,note:(f.note||'').trim()};
+      if(f.type==='transfer')t.toAccountId=f.toAccountId;else t.categoryId=f.categoryId;
+      if(f.type==='income'&&cat(f.categoryId).needTag)t.tag=f.tag.trim();
+      if(f.billId){t.billId=f.billId;t.billPeriod=f.billPeriod}
+      const i=S.txns.findIndex(x=>x.id===t.id);if(i>=0)S.txns[i]=t;else S.txns.push(t);
+      save();closeSheet();render();toast(isDef(acc(t.accountId))&&t.type==='expense'?'บันทึกแล้ว (ค้างในบัตร)':'บันทึกแล้ว');
+    }catch(e){if(e!=='v')throw e}
+  },
+  delTxn(){
+    const t=S.txns.find(x=>x.id===F.id);if(!t)return;
+    if(t.type==='expense'&&(paidMap()['t:'+t.id]||0)>0){toast('รายการนี้จ่ายบิลไปแล้ว ลบการจ่ายบิลนั้นก่อน');return}
+    if(!confirm('ลบรายการนี้?'))return;
+    S.txns=S.txns.filter(x=>x.id!==t.id);save();closeSheet();render();toast('ลบแล้ว');
+  },
+  payCard(id){
+    const ds=defAccs();if(!ds.length){toast('ยังไม่มีบัตร/PayLater/สินเชื่อ');return}
+    const cs=cashAccs();if(!cs.length){toast('เพิ่มบัญชีธนาคารก่อน');return}
+    openSheet('pay',{type:'pay',accountId:id||ds[0].id,fromId:cs.find(a=>a.type==='bank')?.id||cs[0].id,date:today()});
+  },
+  selItem(key,el){F.sel[key]=el.checked;F.amtTouched=false;renderSheet()},
+  savePay(){
+    try{
+      const a=acc(F.accountId);need(a,'เลือกบัตร');need(acc(F.fromId),'เลือกบัญชีที่จ่าย');need(F.date,'ใส่วันที่');
+      const items=debtItems(a).filter(x=>x.out>0&&F.sel[x.key]);need(items.length,'เลือกรายการที่จะจ่าย');
+      const tot=sum(items,x=>x.out),A=r2(num(F.amount));
+      need(A>0,'ใส่ยอดที่จ่าย');need(A<=tot+0.005,'ยอดจ่ายมากกว่ารายการที่เลือก');
+      let alloc;
+      if(A>=tot)alloc=items.map(x=>({key:x.key,amount:x.out,cat:x.cat,label:x.label}));
+      else{
+        alloc=items.map(x=>({key:x.key,amount:Math.floor(x.out*A/tot*100)/100,cat:x.cat,label:x.label}));
+        let diff=r2(A-sum(alloc,x=>x.amount));
+        const order=[...alloc].sort((p,q)=>q.amount-p.amount);
+        for(const al of order){if(diff<=0)break;const room=r2(items.find(x=>x.key===al.key).out-al.amount);const d=Math.min(room,diff);al.amount=r2(al.amount+d);diff=r2(diff-d)}
+        alloc=alloc.filter(x=>x.amount>0);
+      }
+      S.txns.push({id:uid(),ts:Date.now(),type:'pay',date:F.date,amount:A,accountId:F.fromId,toAccountId:a.id,alloc,note:''});
+      save();closeSheet();render();toast('บันทึกการจ่ายบิลแล้ว');
+    }catch(e){if(e!=='v')throw e}
+  },
+  newAcc(){openSheet('acc',{type:'bank'})},
+  presetAcc(k){
+    const p={bank:{type:'bank',name:''},cash:{type:'cash',name:'เงินสด'},card:{type:'card',name:''},spl:{type:'paylater',name:'Shopee PayLater'},loan:{type:'loan',name:''}}[k];
+    openSheet('acc',{...p});
+  },
+  editAcc(id){const a=acc(id);openSheet('acc',{...a,opening:a.opening?String(a.opening):''})},
+  saveAcc(){
+    try{
+      need((F.name||'').trim(),'ใส่ชื่อบัญชี');
+      const d=ACC_TYPES[F.type].deferred;
+      const a={id:F.id||uid(),type:F.type,name:F.name.trim(),opening:r2(num(F.opening))};
+      if(d){a.limit=r2(num(F.limit))||0;a.cutDay=Math.min(31,Math.round(num(F.cutDay)))||0;a.dueDay=Math.min(31,Math.round(num(F.dueDay)))||0}
+      if(F.id){const old=acc(F.id);if(isDef(old)!==d&&S.txns.some(t=>t.accountId===F.id||t.toAccountId===F.id)){toast('บัญชีนี้มีรายการแล้ว เปลี่ยนเป็นประเภทนี้ไม่ได้');return}}
+      const i=S.accounts.findIndex(x=>x.id===a.id);if(i>=0)S.accounts[i]=a;else S.accounts.push(a);
+      save();closeSheet();render();
+    }catch(e){if(e!=='v')throw e}
+  },
+  delAcc(){
+    const id=F.id;
+    if(S.txns.some(t=>t.accountId===id||t.toAccountId===id)||S.insts.some(x=>x.accountId===id)||S.bills.some(x=>x.accountId===id)){toast('บัญชีนี้มีรายการ/บิล/ผ่อนผูกอยู่ ลบไม่ได้');return}
+    if(!confirm('ลบบัญชีนี้?'))return;
+    S.accounts=S.accounts.filter(a=>a.id!==id);save();closeSheet();render();
+  },
+  newCat(kind){openSheet('cat',{kind})},
+  editCat(id){const c=cat(id);openSheet('cat',{...c,target:c.target?String(c.target):''})},
+  saveCat(){
+    try{
+      need((F.name||'').trim(),'ใส่ชื่อหมวด');
+      const c={...(F.id?cat(F.id):{id:uid(),kind:F.kind}),name:F.name.trim()};
+      c.target=r2(num(F.target));if(IC[F.icon])c.icon=F.icon;
+      if(c.kind==='income'&&!c.sys)c.needTag=!!F.needTag;
+      const i=S.categories.findIndex(x=>x.id===c.id);if(i>=0)S.categories[i]=c;else S.categories.push(c);
+      save();closeSheet();render();
+    }catch(e){if(e!=='v')throw e}
+  },
+  delCat(){
+    const id=F.id;
+    if(S.txns.some(t=>t.categoryId===id||(t.alloc||[]).some(a=>a.cat===id))||S.bills.some(b=>b.categoryId===id)||S.insts.some(x=>x.categoryId===id)){toast('หมวดนี้มีรายการใช้อยู่ ลบไม่ได้');return}
+    if(!confirm('ลบหมวดนี้?'))return;
+    S.categories=S.categories.filter(c=>c.id!==id);save();closeSheet();render();
+  },
+  newBill(){if(!S.accounts.length){toast('เพิ่มบัญชีก่อน');return}openSheet('bill',{accountId:S.accounts[0].id,categoryId:'util',active:true})},
+  editBill(id){const b=S.bills.find(x=>x.id===id);openSheet('bill',{...b,amount:String(b.amount)})},
+  saveBill(){
+    try{
+      need((F.name||'').trim(),'ใส่ชื่อบิล');need(num(F.amount)>0,'ใส่ยอด');const dd=Math.round(num(F.dueDay));need(dd>=1&&dd<=31,'ใส่วันครบกำหนด 1-31');
+      const b={id:F.id||uid(),name:F.name.trim(),amount:r2(num(F.amount)),dueDay:dd,accountId:F.accountId,categoryId:F.categoryId,active:F.active!==false};
+      const i=S.bills.findIndex(x=>x.id===b.id);if(i>=0)S.bills[i]=b;else S.bills.push(b);
+      save();closeSheet();render();
+    }catch(e){if(e!=='v')throw e}
+  },
+  delBill(){if(!confirm('ลบบิลประจำนี้? (รายการที่จ่ายไปแล้วยังอยู่)'))return;S.bills=S.bills.filter(b=>b.id!==F.id);save();closeSheet();render()},
+  payBill(id){
+    const b=S.bills.find(x=>x.id===id);
+    openSheet('txn',{type:'expense',amount:String(b.amount),date:today(),accountId:b.accountId,categoryId:b.categoryId,note:b.name,billId:b.id,billPeriod:V.month});
+  },
+  newInst(){
+    if(!defAccs().length){toast('เพิ่มบัตรเครดิต / PayLater / สินเชื่อก่อน');return ACT.tab('settings')}
+    openSheet('inst',{mode:'zero',accountId:defAccs()[0].id,categoryId:'gadget',firstPeriod:ym(today()),periods:'10',paidBefore:'0'});
+  },
+  viewInst(id){openSheet('instView',{id})},
+  editInst(){const it=S.insts.find(x=>x.id===F.id);openSheet('inst',{...it,principal:String(it.principal),rate:String(it.rate||''),periods:String(it.periods),paidBefore:String(it.paidBefore||0)})},
+  saveInst(){
+    try{
+      need((F.name||'').trim(),'ใส่ชื่อรายการ');need(acc(F.accountId),'เลือกบัตร/PayLater');
+      const P=r2(num(F.principal)),n=Math.round(num(F.periods)),pb=Math.round(num(F.paidBefore));
+      need(P>0,'ใส่ราคา');need(n>=1&&n<=360,'จำนวนงวดไม่ถูกต้อง');need(/^\d{4}-\d{2}$/.test(F.firstPeriod||''),'เลือกเดือนงวดแรก');
+      need(pb>=0&&pb<n,'งวดที่จ่ายไปแล้วต้องน้อยกว่าจำนวนงวด');
+      if(F.mode!=='zero')need(num(F.rate)>0,'ใส่อัตราดอกเบี้ย');
+      const old=S.insts.find(x=>x.id===F.id)||{};
+      const it={...old,id:F.id||uid(),name:F.name.trim(),mode:F.mode,accountId:F.accountId,categoryId:F.categoryId,principal:P,rate:F.mode==='zero'?0:num(F.rate),periods:n,firstPeriod:F.firstPeriod,paidBefore:pb};
+      const i=S.insts.findIndex(x=>x.id===it.id);if(i>=0)S.insts[i]=it;else S.insts.push(it);
+      save();closeSheet();render();toast('บันทึกแล้ว แตกเป็น '+n+' งวด');
+    }catch(e){if(e!=='v')throw e}
+  },
+  delInst(){
+    if(instHasPay(F.id)){toast('มีงวดที่จ่ายผ่านแอพแล้ว ลบการจ่ายบิลนั้นก่อน');return}
+    if(!confirm('ลบรายการผ่อนนี้?'))return;
+    S.insts=S.insts.filter(x=>x.id!==F.id);save();closeSheet();render();
+  },
+  closeInst(){
+    const it=S.insts.find(x=>x.id===F.id),p=instProgress(it);
+    const first=p.sch.find(x=>x.n>num(it.paidBefore)&&(p.byN[x.n]||[]).some(y=>y.out>0));
+    openSheet('instClose',{id:it.id,closedPeriod:first?first.period:ym(today()),closeAmount:String(sum(p.sch.filter(x=>first&&x.n>=first.n),x=>x.pr))});
+  },
+  saveClose(){
+    try{
+      const it=S.insts.find(x=>x.id===F.id);need(/^\d{4}-\d{2}$/.test(F.closedPeriod||''),'เลือกเดือน');need(num(F.closeAmount)>=0,'ใส่ยอด');
+      const pm=paidMap();const sch=schedule(it);
+      need(!sch.some(x=>x.period>=F.closedPeriod&&((pm[`i:${it.id}:${x.n}:p`]||0)+(pm[`i:${it.id}:${x.n}:i`]||0))>0),'มีงวดหลังเดือนนี้ที่จ่ายไปแล้ว เลือกเดือนถัดไป');
+      it.closedPeriod=F.closedPeriod;it.closeAmount=r2(num(F.closeAmount));
+      save();openSheet('instView',{id:it.id});render();
+    }catch(e){if(e!=='v')throw e}
+  },
+  unCloseInst(){
+    const it=S.insts.find(x=>x.id===F.id);
+    if((paidMap()[`i:${it.id}:close`]||0)>0){toast('ยอดปิดบัญชีถูกจ่ายแล้ว ลบการจ่ายนั้นก่อน');return}
+    delete it.closedPeriod;delete it.closeAmount;save();renderSheet();render();
+  },
+  export(){
+    const name=`รายรับรายจ่าย-backup-${today()}.json`;
+    const blob=new Blob([JSON.stringify(S)],{type:'application/json'});
+    const done=()=>{S.lastBackup=Date.now();save();render();toast('สำรองข้อมูลแล้ว')};
+    try{
+      const file=new File([blob],name,{type:'application/json'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).then(done).catch(()=>{});return}
+    }catch(e){}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();done();
+  },
+  import(){$('#importFile').value='';$('#importFile').click()},
+  reset(){
+    if(!confirm('ลบข้อมูลทั้งหมดในเครื่องนี้? ย้อนกลับไม่ได้ (ควรส่งออกไฟล์สำรองก่อน)'))return;
+    if(!confirm('ยืนยันอีกครั้ง: ลบทั้งหมด'))return;
+    S=defaults();save();V.tab='home';render();
+  }
+};
+function newTxnState(type){
+  const cs=cashAccs();
+  const st={type,date:today(),amount:'',note:''};
+  if(type==='income'){st.accountId=(cs.find(a=>a.type==='bank')||cs[0])?.id;st.categoryId='inc_job'}
+  else if(type==='transfer'){st.accountId=cs[0]?.id;st.toAccountId=(cs[1]||cs[0])?.id}
+  else{st.accountId=(cs.find(a=>a.type==='cash')||S.accounts[0])?.id;st.categoryId='food'}
+  return st;
+}
+
+/* ===================== events ===================== */
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet'){closeSheet();return}
+  const el=e.target.closest('[data-a]');if(!el)return;
+  if(el.tagName==='INPUT'&&el.type==='checkbox'){ACT[el.dataset.a](el.dataset.arg,el,e);return}
+  e.preventDefault();
+  const fn=ACT[el.dataset.a];if(fn)fn(el.dataset.arg,el,e);
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.closest('#sheet')&&el.name){
+    F[el.name]=el.type==='checkbox'?el.checked:el.value;
+    if(el.dataset.touch!==undefined)F.amtTouched=true;
+    if(el.dataset.live!==undefined)updateLive();
+  }
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.closest('#sheet')&&el.name){F[el.name]=el.type==='checkbox'?el.checked:el.value;if(el.dataset.rr!==undefined)renderSheet();return}
+  if(el.dataset.set){S[el.dataset.set]=el.value;save();render();return}
+  if(el.dataset.target){const c=cat(el.dataset.target);c.target=r2(num(el.value));save();render();return}
+});
+$('#importFile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const d=JSON.parse(rd.result);
+      if(!d||!d.version||!Array.isArray(d.txns)||!Array.isArray(d.accounts)||!Array.isArray(d.categories))throw 0;
+      if(!confirm(`นำเข้าข้อมูลจากไฟล์ (${d.txns.length} รายการ, ${d.accounts.length} บัญชี) แทนข้อมูลปัจจุบัน?`))return;
+      d.bills=d.bills||[];d.insts=d.insts||[];S=d;save();V.tab='home';render();toast('นำเข้าข้อมูลแล้ว');
+    }catch(err){toast('ไฟล์ไม่ถูกต้อง')}
+  };
+  rd.readAsText(f);
+});
+render();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
